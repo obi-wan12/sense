@@ -3,6 +3,23 @@
 [ext_resource type="Script" uid="uid://625svliystln" path="res://scripts/popup_acessibilidade.gd" id="1_p1lqx"]
 [ext_resource type="Texture2D" uid="uid://bqv0d8s3n0ki8" path="res://recursos/imagens/Botoes/sense_toggle_ligado_96x48.png" id="2_my4qf"]
 [ext_resource type="Texture2D" uid="uid://bx448qyilc62y" path="res://recursos/imagens/Botoes/sense_toggle_desligado_96x48 (1).png" id="3_2rb5f"]
+[ext_resource type="Texture2D" uid="uid://c4adi0t2tcedu" path="res://recursos/imagens/Emojis/1f5e3.png" id="4_voz"]
+
+[sub_resource type="DPITexture" id="DPITexture_gear_pa"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#5b2aa6\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg>"
+base_scale = 2.0
+
+[sub_resource type="DPITexture" id="DPITexture_speaker_pa"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#5b2aa6\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\" fill=\"#5b2aa6\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>"
+base_scale = 1.8
+
+[sub_resource type="DPITexture" id="DPITexture_volume_pa"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"#5b2aa6\"><rect x=\"3\" y=\"13\" width=\"4\" height=\"8\" rx=\"1.5\"/><rect x=\"10\" y=\"8\" width=\"4\" height=\"13\" rx=\"1.5\"/><rect x=\"17\" y=\"3\" width=\"4\" height=\"18\" rx=\"1.5\"/></svg>"
+base_scale = 1.8
+
+[sub_resource type="DPITexture" id="DPITexture_repeat_pa"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#dfdfdf\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></svg>"
+base_scale = 1.6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0i6t"]
 bg_color = Color(0.95686275, 0.93333334, 1, 1)
@@ -133,12 +150,13 @@ theme_override_constants/separation = 15
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
-[node name="Icone" type="Label" parent="Centralizador/Card/Margens/Conteudo/Cabecalho" unique_id=49175294]
+[node name="Icone" type="TextureRect" parent="Centralizador/Card/Margens/Conteudo/Cabecalho" unique_id=49175294]
+custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "⚙️"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 4
+texture = SubResource("DPITexture_gear_pa")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Titulo" type="Label" parent="Centralizador/Card/Margens/Conteudo/Cabecalho" unique_id=1756086823]
 layout_mode = 2
@@ -167,10 +185,13 @@ layout_mode = 2
 [node name="LinhaAudio" type="HBoxContainer" parent="Centralizador/Card/Margens/Conteudo/CardAudio/MargemAudio" unique_id=1824197456]
 layout_mode = 2
 
-[node name="IconeAudio" type="Label" parent="Centralizador/Card/Margens/Conteudo/CardAudio/MargemAudio/LinhaAudio" unique_id=1129743671]
+[node name="IconeAudio" type="TextureRect" parent="Centralizador/Card/Margens/Conteudo/CardAudio/MargemAudio/LinhaAudio" unique_id=1129743671]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "🔊"
+size_flags_vertical = 4
+texture = SubResource("DPITexture_speaker_pa")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextosAudio" type="VBoxContainer" parent="Centralizador/Card/Margens/Conteudo/CardAudio/MargemAudio/LinhaAudio" unique_id=1679657452]
 layout_mode = 2
@@ -207,10 +228,13 @@ layout_mode = 2
 [node name="LinhaVoz" type="HBoxContainer" parent="Centralizador/Card/Margens/Conteudo/CardVoz/MargemVoz" unique_id=1700069178]
 layout_mode = 2
 
-[node name="IconeVoz" type="Label" parent="Centralizador/Card/Margens/Conteudo/CardVoz/MargemVoz/LinhaVoz" unique_id=90492792]
+[node name="IconeVoz" type="TextureRect" parent="Centralizador/Card/Margens/Conteudo/CardVoz/MargemVoz/LinhaVoz" unique_id=90492792]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "🗣️"
+size_flags_vertical = 4
+texture = ExtResource("4_voz")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextosVoz" type="VBoxContainer" parent="Centralizador/Card/Margens/Conteudo/CardVoz/MargemVoz/LinhaVoz" unique_id=2065333818]
 layout_mode = 2
@@ -250,10 +274,13 @@ layout_mode = 2
 [node name="LinhaVolume" type="HBoxContainer" parent="Centralizador/Card/Margens/Conteudo/CardVolume/MargemVolume/ConteudoVolume" unique_id=91149809]
 layout_mode = 2
 
-[node name="IconeVolume" type="Label" parent="Centralizador/Card/Margens/Conteudo/CardVolume/MargemVolume/ConteudoVolume/LinhaVolume" unique_id=1230314024]
+[node name="IconeVolume" type="TextureRect" parent="Centralizador/Card/Margens/Conteudo/CardVolume/MargemVolume/ConteudoVolume/LinhaVolume" unique_id=1230314024]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "📊"
+size_flags_vertical = 4
+texture = SubResource("DPITexture_volume_pa")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TituloVolume" type="Label" parent="Centralizador/Card/Margens/Conteudo/CardVolume/MargemVolume/ConteudoVolume/LinhaVolume" unique_id=265516326]
 layout_mode = 2
@@ -291,7 +318,8 @@ size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_v804h")
-text = "🔁 Repetir Instrução"
+text = "Repetir Instrução"
+icon = SubResource("DPITexture_repeat_pa")
 
 [node name="AreaPopup" type="Control" parent="Centralizador/Card/Margens" unique_id=1813737107]
 layout_mode = 2

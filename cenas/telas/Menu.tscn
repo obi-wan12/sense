@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://bmmikc7l5sdkx"]
 
 [ext_resource type="Script" uid="uid://b2wl2k1lfkrmh" path="res://scripts/Menu.gd" id="1_mr041"]
-[ext_resource type="Texture2D" uid="uid://1ilhbw4yhgpp" path="res://recursos/imagens/imagens.acessibility.png" id="1_um1n5"]
+[ext_resource type="Texture2D" uid="uid://dxvdn6kgd3dn5" path="res://recursos/imagens/acessibilidade.svg" id="1_um1n5"]
 [ext_resource type="FontFile" uid="uid://bi6d74uev7i4j" path="res://fontes/Fredoka_Condensed-Bold.ttf" id="2_l41uw"]
 [ext_resource type="FontFile" uid="uid://cam5b62ntlsve" path="res://fontes/Fredoka-Medium.ttf" id="3_q10tu"]
 [ext_resource type="FontFile" uid="uid://doai2d4vwddkw" path="res://fontes/Fredoka-Regular.ttf" id="4_gctk7"]
+[ext_resource type="Texture2D" uid="uid://1ilhbw4yhgpp" path="res://recursos/imagens/imagens.acessibility.png" id="6_lp1or"]
 [ext_resource type="Script" uid="uid://dcryrpkt3agcg" path="res://scripts/mood_card.gd" id="6_q10tu"]
+[ext_resource type="Texture2D" uid="uid://vrrjngqmdwkm" path="res://recursos/imagens/Emojis/1f642.png" id="7_happy"]
+[ext_resource type="Texture2D" uid="uid://cuagqwmhupsd3" path="res://recursos/imagens/Emojis/1f922.png" id="8_nauseous"]
+[ext_resource type="Texture2D" uid="uid://b7gvofg2u7lnf" path="res://recursos/imagens/Emojis/1f622.png" id="9_sad"]
+[ext_resource type="Texture2D" uid="uid://dnjk43e6u5hpy" path="res://recursos/imagens/Emojis/1f628.png" id="10_anxious"]
 
 [sub_resource type="Theme" id="Theme_2i17p"]
 
@@ -56,6 +61,10 @@ shadow_size = 20
 shadow_offset = Vector2(0, 8)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_emotions"]
+
+[sub_resource type="DPITexture" id="DPITexture_calm"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"#FFD95A\" stroke=\"#E0A82E\" stroke-width=\"3\"/><path d=\"M19 27 Q23 31 27 27\" fill=\"none\" stroke=\"#5A3E1B\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M37 27 Q41 31 45 27\" fill=\"none\" stroke=\"#5A3E1B\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M23 41 Q32 47 41 41\" fill=\"none\" stroke=\"#5A3E1B\" stroke-width=\"3.2\" stroke-linecap=\"round\"/></svg>"
+base_scale = 1.1
 
 [node name="Menu" type="Control" unique_id=639141517]
 layout_mode = 3
@@ -134,8 +143,10 @@ theme_override_font_sizes/font_size = 75
 theme_override_styles/normal = SubResource("StyleBoxFlat_3jvdu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v804h")
 theme_override_styles/hover = SubResource("StyleBoxFlat_05i11")
-text = "♿"
+icon = ExtResource("1_um1n5")
 flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="TopSpacer" type="Control" parent="SafeArea/MainColumn" unique_id=394979244]
 custom_minimum_size = Vector2(0, 100)
@@ -186,7 +197,7 @@ text = "INICIAR"
 custom_minimum_size = Vector2(400, 450)
 layout_mode = 2
 size_flags_horizontal = 3
-texture = ExtResource("1_um1n5")
+texture = ExtResource("6_lp1or")
 expand_mode = 1
 stretch_mode = 5
 
@@ -243,11 +254,13 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Icon" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnHappy/VBox" unique_id=1642466697]
+[node name="Icon" type="TextureRect" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnHappy/VBox" unique_id=1642466697]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 65
-text = "😊"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+texture = ExtResource("7_happy")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Name" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnHappy/VBox" unique_id=1752344244]
 layout_mode = 2
@@ -275,11 +288,13 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Icon" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnCalm/VBox" unique_id=248047414]
+[node name="Icon" type="TextureRect" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnCalm/VBox" unique_id=248047414]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 65
-text = "😌"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+texture = SubResource("DPITexture_calm")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Name" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnCalm/VBox" unique_id=785065366]
 layout_mode = 2
@@ -307,11 +322,13 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Icon" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnNauseous/VBox" unique_id=1241613647]
+[node name="Icon" type="TextureRect" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnNauseous/VBox" unique_id=1241613647]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 65
-text = "🤢"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+texture = ExtResource("8_nauseous")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Name" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnNauseous/VBox" unique_id=1811414107]
 layout_mode = 2
@@ -339,11 +356,13 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Icon" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnSad/VBox" unique_id=386317145]
+[node name="Icon" type="TextureRect" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnSad/VBox" unique_id=386317145]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 65
-text = "😢"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+texture = ExtResource("9_sad")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Name" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnSad/VBox" unique_id=2017989512]
 layout_mode = 2
@@ -371,11 +390,13 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Icon" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnAnxious/VBox" unique_id=866721455]
+[node name="Icon" type="TextureRect" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnAnxious/VBox" unique_id=866721455]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 65
-text = "😰"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+texture = ExtResource("10_anxious")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Name" type="Label" parent="SafeArea/MainColumn/MoodCard/MoodMargin/FeelingsPreview/EmotionsRow/BtnAnxious/VBox" unique_id=1775311163]
 layout_mode = 2

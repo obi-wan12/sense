@@ -4,6 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://dpofc74vkfv4a" path="res://recursos/imagens/5093116.png" id="2_d3hi8"]
 [ext_resource type="FontFile" uid="uid://bi6d74uev7i4j" path="res://fontes/Fredoka_Condensed-Bold.ttf" id="3_pnmxw"]
 [ext_resource type="FontFile" uid="uid://cam5b62ntlsve" path="res://fontes/Fredoka-Medium.ttf" id="11_5kbm4"]
+[ext_resource type="Texture2D" path="res://recursos/imagens/acessibilidade.svg" id="12_acess"]
+
+[sub_resource type="DPITexture" id="DPITexture_repeat_rf"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></svg>"
+base_scale = 2.0
+
+[sub_resource type="DPITexture" id="DPITexture_speaker_rf"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1e1940\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\" fill=\"#1e1940\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>"
+base_scale = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t7drs"]
 bg_color = Color(1, 1, 1, 1)
@@ -126,7 +135,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AcessibilityButton" type="Button" parent="MarginContainer/Content/Header" unique_id=509292444]
-custom_minimum_size = Vector2(90, 90)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.40392157, 0.3137255, 0.7882353, 1)
@@ -136,7 +145,9 @@ theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxFlat_t7drs")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_qw5pw")
 theme_override_styles/hover = SubResource("StyleBoxFlat_atxh7")
-text = "♿"
+icon = ExtResource("12_acess")
+icon_alignment = 1
+expand_icon = true
 flat = true
 
 [node name="Subtitle" type="Label" parent="MarginContainer/Content" unique_id=1046966377]
@@ -200,7 +211,8 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("3_pnmxw")
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxFlat_fdm2o")
-text = "🔁Fazer de Novo"
+text = "Fazer de Novo"
+icon = SubResource("DPITexture_repeat_rf")
 
 [node name="RetryButton" type="Button" parent="MarginContainer/Content/ActionButtons" unique_id=1151163259]
 custom_minimum_size = Vector2(470, 90)
@@ -209,7 +221,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_pnmxw")
 theme_override_font_sizes/font_size = 54
 theme_override_styles/normal = SubResource("StyleBoxFlat_3c2fn")
-text = "🔊Ouvir Novamente"
+text = "Ouvir Novamente"
+icon = SubResource("DPITexture_speaker_rf")
 
 [node name="Instruction" type="Label" parent="MarginContainer/Content" unique_id=438095753]
 layout_mode = 2
