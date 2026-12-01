@@ -3,24 +3,73 @@ extends Node
 var voz_id: String = ""
 var ultimo_texto: String = ""
 
+var _is_web: bool = OS.has_feature("web")
+var _web_audio_unlocked: bool = not OS.has_feature("web")
+var _texto_pendente: String = ""
+var _interromper_pendente: bool = true
+
 
 func _ready() -> void:
 	await get_tree().create_timer(0.5).timeout
 	_configurar_voz()
 
+
+func _input(event: InputEvent) -> void:
+	if not _is_web or _web_audio_unlocked:
+		return
+
+	var is_gesture: bool = (
+		(event is InputEventMouseButton and event.pressed)
+		or (event is InputEventScreenTouch and event.pressed)
+		or (event is InputEventKey and event.pressed and not event.echo)
+	)
+	if is_gesture:
+		_web_audio_unlocked = true
+		call_deferred("_falar_pendente")
+
+
+func _falar_pendente() -> void:
+	if _texto_pendente.is_empty():
+		return
+
+	var texto := _texto_pendente
+	var interromper := _interromper_pendente
+	_texto_pendente = ""
+	falar(texto, interromper)
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		DisplayServer.tts_stop()
-        
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
 		DisplayServer.tts_stop()
 
 
 func _configurar_voz() -> void:
-	var vozes := DisplayServer.tts_get_voices_for_language("pt")
+	voz_id = _obter_voz_id()
 
-	if vozes.size() > 0:
-		voz_id = vozes[0]
+
+func _obter_voz_id() -> String:
+	var vozes_pt := DisplayServer.tts_get_voices_for_language("pt")
+	if not vozes_pt.is_empty():
+		return vozes_pt[0]
+
+	var vozes_pt_br := DisplayServer.tts_get_voices_for_language("pt-BR")
+	if not vozes_pt_br.is_empty():
+		return vozes_pt_br[0]
+
+	var todas_vozes := DisplayServer.tts_get_voices()
+	for voz in todas_vozes:
+		var lang := str(voz.get("language", "")).to_lower()
+		if lang.begins_with("pt"):
+			var id := str(voz.get("id", ""))
+			if not id.is_empty():
+				return id
+
+	if not todas_vozes.is_empty():
+		return str(todas_vozes[0].get("id", ""))
+
+	return ""
 
 
 func falar(texto: String, interromper: bool = true) -> void:
@@ -35,13 +84,18 @@ func falar(texto: String, interromper: bool = true) -> void:
 
 	ultimo_texto = texto
 
+	if _is_web and not _web_audio_unlocked:
+		_texto_pendente = texto
+		_interromper_pendente = interromper
+		return
+
 	if interromper and DisplayServer.tts_is_speaking():
 		DisplayServer.tts_stop()
 
 	if voz_id.is_empty():
 		_configurar_voz()
 
-	if voz_id.is_empty():
+	if voz_id.is_empty() and not _is_web:
 		push_warning("Nenhuma voz em português foi encontrada no sistema.")
 		return
 
@@ -58,6 +112,10 @@ func atualizar_volume() -> void:
 	if ultimo_texto.is_empty():
 		return
 
+	if _is_web and not _web_audio_unlocked:
+		_texto_pendente = ultimo_texto
+		return
+
 	DisplayServer.tts_stop()
 	falar(ultimo_texto)
 
@@ -70,4 +128,5 @@ func repetir() -> void:
 
 
 func parar() -> void:
+	_texto_pendente = ""
 	DisplayServer.tts_stop()
