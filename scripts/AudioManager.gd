@@ -81,19 +81,28 @@ func _notification(what: int) -> void:
 
 
 func _configurar_voz() -> void:
-	voz_id = _obter_voz_id()
+	var voz_pt := _obter_voz_portugues_id()
+	if not voz_pt.is_empty():
+		voz_id = voz_pt
 
 
-func _obter_voz_id() -> String:
-	var vozes_pt := DisplayServer.tts_get_voices_for_language("pt")
-	if not vozes_pt.is_empty():
-		return vozes_pt[0]
-
+func _obter_voz_portugues_id() -> String:
 	var vozes_pt_br := DisplayServer.tts_get_voices_for_language("pt-BR")
 	if not vozes_pt_br.is_empty():
 		return vozes_pt_br[0]
 
+	var vozes_pt := DisplayServer.tts_get_voices_for_language("pt")
+	if not vozes_pt.is_empty():
+		return vozes_pt[0]
+
 	var todas_vozes := DisplayServer.tts_get_voices()
+	for voz in todas_vozes:
+		var lang := str(voz.get("language", "")).to_lower().replace("_", "-")
+		if lang.begins_with("pt-br"):
+			var id_br := str(voz.get("id", ""))
+			if not id_br.is_empty():
+				return id_br
+
 	for voz in todas_vozes:
 		var lang := str(voz.get("language", "")).to_lower()
 		if lang.begins_with("pt"):
@@ -101,6 +110,18 @@ func _obter_voz_id() -> String:
 			if not id.is_empty():
 				return id
 
+	return ""
+
+
+func _obter_voz_para_fala() -> String:
+	if not voz_id.is_empty():
+		return voz_id
+
+	_configurar_voz()
+	if not voz_id.is_empty():
+		return voz_id
+
+	var todas_vozes := DisplayServer.tts_get_voices()
 	if not todas_vozes.is_empty():
 		return str(todas_vozes[0].get("id", ""))
 
@@ -127,10 +148,8 @@ func falar(texto: String, interromper: bool = true) -> void:
 	if interromper and DisplayServer.tts_is_speaking():
 		DisplayServer.tts_stop()
 
-	if voz_id.is_empty():
-		_configurar_voz()
-
-	if voz_id.is_empty() and not _is_web:
+	var voz_atual := _obter_voz_para_fala()
+	if voz_atual.is_empty() and not _is_web:
 		push_warning("Nenhuma voz em português foi encontrada no sistema.")
 		return
 
@@ -138,7 +157,7 @@ func falar(texto: String, interromper: bool = true) -> void:
 
 	DisplayServer.tts_speak(
 		texto,
-		voz_id,
+		voz_atual,
 		volume_tts
 	)
 
