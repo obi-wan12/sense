@@ -10,8 +10,40 @@ var _interromper_pendente: bool = true
 
 
 func _ready() -> void:
+	if _is_web and get_viewport() != null:
+		get_viewport().size_changed.connect(_on_viewport_size_changed)
+
 	await get_tree().create_timer(0.5).timeout
 	_configurar_voz()
+
+
+func _on_viewport_size_changed() -> void:
+	if not _is_web:
+		return
+
+	if _esta_em_retrato():
+		call_deferred("_falar_pendente")
+	else:
+		DisplayServer.tts_stop()
+
+
+func _esta_em_retrato() -> bool:
+	var viewport := get_viewport()
+	if viewport == null:
+		return true
+
+	var viewport_size := viewport.get_visible_rect().size
+	return viewport_size.x <= viewport_size.y
+
+
+func _pode_tocar_na_web() -> bool:
+	if not _is_web:
+		return true
+
+	if not _web_audio_unlocked:
+		return false
+
+	return _esta_em_retrato()
 
 
 func _input(event: InputEvent) -> void:
@@ -30,6 +62,9 @@ func _input(event: InputEvent) -> void:
 
 func _falar_pendente() -> void:
 	if _texto_pendente.is_empty():
+		return
+
+	if not _pode_tocar_na_web():
 		return
 
 	var texto := _texto_pendente
@@ -84,7 +119,7 @@ func falar(texto: String, interromper: bool = true) -> void:
 
 	ultimo_texto = texto
 
-	if _is_web and not _web_audio_unlocked:
+	if not _pode_tocar_na_web():
 		_texto_pendente = texto
 		_interromper_pendente = interromper
 		return
@@ -112,7 +147,7 @@ func atualizar_volume() -> void:
 	if ultimo_texto.is_empty():
 		return
 
-	if _is_web and not _web_audio_unlocked:
+	if not _pode_tocar_na_web():
 		_texto_pendente = ultimo_texto
 		return
 
